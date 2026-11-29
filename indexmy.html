@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maidampalliy Nischal – About Me</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050407; --text:#f2eefb; --muted:#a79fba;
+  --accent:#b9a2ff; --glass:rgba(185,162,255,.08); --line:rgba(185,162,255,.22);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Inter","Segoe UI",system-ui,sans-serif;line-height:1.65;min-height:100vh;overflow-x:hidden}
+/* background: white fade on top, glass squares in lower half */
+.fade{position:fixed;inset:0 0 auto 0;height:25vh;background:linear-gradient(to bottom,rgba(255,255,255,.55),rgba(5,4,7,0));pointer-events:none;z-index:0}
+#glass{position:fixed;left:0;right:0;bottom:0;height:52vh;pointer-events:none;z-index:0;overflow:hidden}
+#glass i{position:absolute;display:block;border:1px solid rgba(215,195,255,.45);border-radius:3px;
+  background:linear-gradient(135deg,rgba(210,185,255,.55),rgba(150,110,230,.12) 60%,rgba(255,255,255,.2));
+  box-shadow:0 0 18px rgba(160,120,255,.25)}
+#water{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:72px 22px 80px}
+.hero{text-align:center;padding-bottom:36px}
+.photo{width:170px;height:170px;border-radius:50%;margin:0 auto 22px;border:2px solid var(--line);background:var(--glass);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;position:relative;
+  box-shadow:0 0 40px rgba(160,120,255,.3);backdrop-filter:blur(6px)}
+.photo img{width:100%;height:100%;object-fit:cover;display:none}
+.photo span{font-size:.8rem;color:var(--muted);padding:12px}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0;letter-spacing:-.02em}
+.tag{color:var(--accent);font-size:1.1rem;margin:0}
+.meta{color:var(--muted);margin-top:8px;font-size:.95rem}
+section{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:22px;backdrop-filter:blur(10px)}
+h2{margin:0 0 12px;font-size:1.15rem;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips b{font-weight:500;font-size:.9rem;padding:5px 13px;border:1px solid var(--line);border-radius:99px;background:rgba(185,162,255,.1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(0,0,0,.35)}
+.card h3{margin:0 0 4px;font-size:1rem}
+.card p{margin:0;color:var(--muted);font-size:.92rem}
+a{color:var(--accent)}
+.links a{display:inline-block;margin:0 14px 6px 0}
+.fill{color:#ffd88a}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="fade"></div>
+<div id="glass"></div>
+<canvas id="water"></canvas>
+<main>
+  <header class="hero">
+    <!-- PHOTO: click the circle to preview a picture. To make it permanent, set PHOTO below in the script (e.g. "photo.jpg"). -->
+    <div class="photo" id="photo" title="Click to add your photo">
+      <img id="pimg" alt="Profile picture">
+      <span id="pph">Click to add<br>your photo</span>
+    </div>
+    <input type="file" id="pfile" accept="image/*" hidden>
+    <h1>Maidampalliy Nischal</h1>
+    <p class="tag">Computer Science Student</p>
+    <p class="meta">KMIT · Hyderabad</p>
+  </header>
+
+  <section>
+    <h2>About me</h2>
+    <p>I am a student at KMIT, studying Computer Science Engineering. I love building new things using AI, and I also love improving myself. I try to do as many projects as possible.</p>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card"><h3><a href="https://civic-sense-watcher.netlify.app">Civic Sense Watcher</a></h3><p>A website where citizens report public problems with live camera evidence, sent to the right government department.</p></div>
+      <div class="card"><h3>Edith</h3><p>My own personal AI assistant, built with Python and running locally with Ollama.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <p>Studying Computer Science Engineering at KMIT, Hyderabad.</p>
+  </section>
+
+  <section>
+    <h2>Get in touch</h2>
+    <div class="links">
+      <a href="mailto:maidampalliynischal@gmail.com">maidampalliynischal@gmail.com</a>
+      <a href="https://github.com/maidampalliynischal-arch">GitHub: maidampalliynischal-arch</a>
+      <span style="display:inline-block;margin:0 14px 6px 0">LinkedIn: Nischal Nischal</span>
+    </div>
+  </section>
+
+  <footer>© <span id="yr"></span> <span>Maidampalliy Nischal</span></footer>
+</main>
+<script>
+var PHOTO = ""; // e.g. "photo.jpg" once you upload it next to index.html
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var img=document.getElementById('pimg'), ph=document.getElementById('pph'), f=document.getElementById('pfile');
+  function show(src){ img.src=src; img.style.display='block'; ph.style.display='none'; }
+  if(PHOTO) show(PHOTO);
+  document.getElementById('photo').addEventListener('click',function(){ f.click(); });
+  f.addEventListener('change',function(){
+    var file=f.files&&f.files[0]; if(!file) return;
+    var r=new FileReader(); r.onload=function(){ show(r.result); }; r.readAsDataURL(file);
+  });
+  // glass squares: grid cells with jitter so they never touch
+  var box=document.getElementById('glass');
+  function build(){
+    box.innerHTML='';
+    var w=box.clientWidth, h=box.clientHeight, cell=w<600?70:96, cols=Math.floor(w/cell), rows=Math.floor(h/cell);
+    for(var r=0;r<rows;r++){ for(var c=0;c<cols;c++){
+      if(Math.random()<.38) continue;
+      var s=16+Math.random()*24, el=document.createElement('i');
+      el.style.width=el.style.height=s+'px';
+      el.style.left=(c*cell+(cell-s)*Math.random()*.9)+'px';
+      el.style.top=(r*cell+(cell-s)*Math.random()*.9)+'px';
+      el.style.transform='rotate('+(Math.random()*70-35)+'deg)';
+      el.style.opacity=.35+Math.random()*.6;
+      box.appendChild(el);
+    }}
+  }
+  build(); var t; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(build,200)});
+
+  // water ripples that follow the cursor / finger
+  var cv=document.getElementById('water'), cx=cv.getContext('2d'), rip=[], running=false, lx=-999, ly=-999, dpr=Math.min(window.devicePixelRatio||1,2);
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){ cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
+  size(); window.addEventListener('resize',size);
+  var wig=[].slice.call(document.querySelectorAll('h1,.tag,.meta,h2,section p,.chips b,.card,.links a,.photo,footer'));
+  function wiggle(x,y,big){
+    var reach=big?280:140;
+    wig.forEach(function(el){
+      if(el._w && el._w.playState!=='finished') return;
+      var b=el.getBoundingClientRect(); if(b.bottom<0||b.top>innerHeight) return;
+      var nx=Math.max(b.left,Math.min(x,b.right)), ny=Math.max(b.top,Math.min(y,b.bottom));
+      var d=Math.sqrt((nx-x)*(nx-x)+(ny-y)*(ny-y)); if(d>reach) return;
+      var s=1-d/reach, a=(big?6:3.2)*s+.8, dir=Math.random()<.5?-1:1;
+      el._w=el.animate([
+        {transform:'translate(0,0) rotate(0deg)'},
+        {transform:'translate('+(dir*a)+'px,'+(-a*.6)+'px) rotate('+(dir*a*.22)+'deg)'},
+        {transform:'translate('+(-dir*a*.7)+'px,'+(a*.5)+'px) rotate('+(-dir*a*.18)+'deg)'},
+        {transform:'translate(0,0) rotate(0deg)'}
+      ],{duration:560,delay:d*2.4,easing:'ease-in-out'});
+    });
+  }
+  function drop(x,y,big){
+    if(still) return;
+    wiggle(x,y,big);
+    if(rip.length>70) rip.shift();
+    rip.push({x:x,y:y,r:2,max:big?190:80+Math.random()*50,v:big?2.6:1.7,a:big?.9:.6});
+    if(big){ rip.push({x:x,y:y,r:-14,max:150,v:2.2,a:.6}); rip.push({x:x,y:y,r:-30,max:110,v:1.9,a:.4}); }
+    if(!running){ running=true; requestAnimationFrame(tick); }
+  }
+  function tick(){
+    cx.clearRect(0,0,innerWidth,innerHeight);
+    cx.globalCompositeOperation='lighter';
+    for(var i=rip.length-1;i>=0;i--){
+      var p=rip[i]; p.r+=p.v; p.v*=.992;
+      var k=p.r/p.max; if(k>=1){ rip.splice(i,1); continue; }
+      if(p.r<=0) continue;
+      var al=p.a*(1-k)*(1-k);
+      var g=cx.createRadialGradient(p.x,p.y,Math.max(p.r-10,0),p.x,p.y,p.r+4);
+      g.addColorStop(0,'rgba(190,160,255,0)');
+      g.addColorStop(.7,'rgba(200,180,255,'+(al*.55)+')');
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      cx.fillStyle=g; cx.beginPath(); cx.arc(p.x,p.y,p.r+4,0,6.2832); cx.fill();
+      cx.lineWidth=1.6; cx.strokeStyle='rgba(235,225,255,'+al+')';
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.2832); cx.stroke();
+      cx.lineWidth=1; cx.strokeStyle='rgba(160,120,255,'+(al*.7)+')';
+      cx.beginPath(); cx.arc(p.x,p.y,p.r*.72,0,6.2832); cx.stroke();
+    }
+    if(rip.length){ requestAnimationFrame(tick); } else { running=false; cx.clearRect(0,0,innerWidth,innerHeight); }
+  }
+  window.addEventListener('pointermove',function(e){
+    var dx=e.clientX-lx, dy=e.clientY-ly;
+    if(dx*dx+dy*dy>420){ lx=e.clientX; ly=e.clientY; drop(e.clientX,e.clientY,false); }
+  },{passive:true});
+  window.addEventListener('pointerdown',function(e){ drop(e.clientX,e.clientY,true); },{passive:true});
+})();
+</script>
+</body>
+</html>
